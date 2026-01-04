@@ -1,0 +1,120 @@
+{% load static %}
+<body class="basepg">
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+    
+        .basenavs {
+            background-color: #2c3e50;
+            padding: 10px 20px;
+        }
+    
+        .nav-links {
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+    justify-content: center; 
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+
+    
+        .nav-links li {
+            position: relative;
+        }
+    
+        .nav-links > li > a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+            transition: 0.3s;
+        }
+    
+        .nav-links > li > a:hover {
+            background-color: #34495e;
+            border-radius: 4px;
+        }
+    
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 40px;
+            left: 0;
+            background-color: white;
+            border-radius: 5px;
+            min-width: 180px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+    
+        .dropdown-content li a {
+            color: #333;
+            padding: 10px 15px;
+            display: block;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+    
+        .dropdown-content li a:hover {
+            background-color: #eee;
+        }
+    
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+    
+        .heading h4 {
+            color: white;
+            margin: 0;
+            padding: 10px 0;
+            font-size: 24px;
+            text-align: center;
+        }
+    </style>
+    
+    <nav class="basenavs">
+        <div class="heading">
+            <h4 class="head4" style="text-align:center;font-family: 'Times New Roman', Times, serif;">
+            <h4>HOSPITAL MANAGENT SYSTEM</h4>    
+            </h4>
+        </div>
+        <ul class="nav-links" style="font-family: 'Times New Roman', Times, serif;">
+            <li><a href="/">Home</a></li>
+                
+                
+            </h4>
+        </div>
+        <li class="dropdown">
+            <a href="#">Doctor ▾</a>
+            <ul class="dropdown-content">
+                <li><a href="/add_doctor">Add Doctor</a></li>
+                <li><a href="/viewall_doctor">view</a></li>
+                <li><a href="/search_doctor">Search Doctor</a></li>
+                 <li><a href="/all_doctor">Update/Delete</a></li>
+                
+
+            
+            </ul>
+        </li>
+
+        <!-- Patient Dropdown -->
+        <li class="dropdown">
+            <a href="#">Patient ▾</a>
+            <ul class="dropdown-content">
+                <li><a href="/add_patient">Add Patient</a></li>
+                <li><a href="/viewall_patient">view</a></li>
+                <li><a href="/search_patient">Search Patient</a></li>
+                <li><a href="/all_patient">Update/Delete Patient</a></li>
+            </ul>
+            
+        </li>
+    </ul>
+</nav>
+</body>

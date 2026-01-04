@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% include "base.html" %}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Update Doctor</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+     
+      .message {
+        padding: 10px 20px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        width: fit-content;
+      }
+
+      .message.error {
+        color: red;
+        background-color: #ffe6e6;
+      }
+
+      .message.success {
+        color: green;
+        background-color: #e6ffe6;
+      }
+
+      .form-container {
+        background: white;
+        max-width: 500px;
+        margin: auto;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .form-container h2 {
+        text-align: center;
+        color: #333;
+      }
+
+      label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      button[type="submit"] {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        width: 100%;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      button[type="submit"]:hover {
+        background-color: #218838;
+      }
+    </style>
+  </head>
+
+  <body>
+    {% if messages %}
+      {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <div class="form-container">
+      <h2>UPDATE DOCTOR</h2>
+      <form method="POST" action="{% url 'update_doctor' doctor.id %}">
+        {% csrf_token %}
+        <label>Doctor ID:</label>
+        <input type="text" name="doctor_id" value="{{ doctor.doctor_id }}" required />
+
+        <label>Name:</label>
+        <input type="text" name="doctor_name" value="{{ doctor.doctor_name }}" required />
+
+        <label>Specialization:</label>
+        <input type="text" name="specialization" value="{{ doctor.specialization }}" required />
+
+        <button type="submit">Update</button>
+      </form>
+    </div>
+  </body>
+</html>

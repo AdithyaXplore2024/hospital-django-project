@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% include "base.html" %}
+<head>
+  <meta charset="UTF-8">
+  <title>VIEW ALL DOCTOERS</title>
+  <style>
+    body.viewdoctorpg {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f3f7f0;
+    }
+
+    h1 {
+      padding: 20px;
+      color: #34495e;
+      background-color: #e8f5e9;
+      border-bottom: 2px solid #c8e6c9;
+      margin: 0;
+    }
+
+    table {
+      width: 90%;
+      margin: 30px auto;
+      border-collapse: collapse;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      background-color: #ffffff;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 15px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #9099ff;
+      color: #333;
+    }
+
+    tr:hover {
+      background-color: #f1f8e9;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body class="viewdoctorpg">
+  <h1>ALL DOCTORS</h1>  
+  <table>
+    <tr>
+      <th>S.NO</th>
+      <th>Doctor ID</th>
+      <th>Doctor Name</th>
+      <th>Specialization</th>
+      <th>Doctor Phone</th>
+      <th>Experience</th>
+      <th>Consultation Fee</th>
+    </tr>
+    {% for doctor in doctors %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ doctor.doctor_id }}</td>
+      <td>{{ doctor.doctor_name }}</td>
+      <td>{{ doctor.specialization }}</td>
+      <td>{{ doctor.doctor_phone }}</td>
+      <td>{{ doctor.experience }}</td>
+      <td>{{ doctor.consultation_fee }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

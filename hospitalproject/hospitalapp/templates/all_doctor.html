@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% include "base.html" %}
+  <head>
+    <meta charset="UTF-8">
+    <title>ALL DOCTORS</title>
+    <style>
+      body.alldoctorpg {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f6f8;
+        margin: 0;
+        padding: 0;
+        
+      }
+
+      h1 {
+        padding: 20px;
+        background-color: #e0f2f1;
+        color: #00695c;
+        margin: 0;
+        border-bottom: 2px solid #b2dfdb;
+        text-align: center;
+      }
+
+      table {
+        width: 90%;
+        margin: 30px auto;
+        border-collapse: collapse;
+        background-color: #ffffff;
+       
+      }
+
+      th, td {
+        padding: 12px 15px;
+        text-align: center;
+        border: 1px solid #ddd;
+      }
+
+      th {
+        background-color: #b2dfdb;
+        color: #004d40;
+      }
+
+      button {
+        font-size: 14px;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      button.delete {
+        background-color: #1e3555;
+        color: white;
+      }
+
+      button.update {
+        background-color: #ee8e19;
+        color: white;
+      }
+
+      td form {
+        display: inline-block;
+        margin: 10px;
+      }
+
+      td:last-child {
+        text-align: center;
+        min-width: 180px;
+      }
+
+      .no-doctors {
+        text-align: center;
+        color: #999;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body class="alldoctorpg">
+    <h1>ALL DOCTORS</h1>
+
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Specialization</th>
+        <th>Experience</th>
+        <th>Consultation Fee</th>
+        <th>Actions</th>
+      </tr>
+      {% for doctor in doctors %}
+      <tr>
+        <td>{{ doctor.doctor_id }}</td>
+        <td>{{ doctor.doctor_name }}</td>
+        <td>{{ doctor.doctor_phone }}</td>
+        <td>{{ doctor.specialization }}</td>
+        <td>{{ doctor.experience }}</td>
+        <td>{{ doctor.consultation_fee }}</td>
+        <td>
+          <form action="{% url 'delete_doctor' doctor.id %}" method="POST">
+            {% csrf_token %}
+            <button type="submit" class="delete" onclick="return confirm('Are you sure you want to delete this doctor?')">
+              Delete <i class="fa fa-trash-o"></i>
+            </button>
+          </form>
+          <form action="{% url 'update_doctor' doctor.id %}" method="GET">
+            <button type="submit" class="update">
+              Update <i class="fas fa-sync"></i>
+            </button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="7" class="no-doctors">No doctors found.</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>

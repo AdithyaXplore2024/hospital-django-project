@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  {% include "base.html" %} 
+    <body class="homepg">
+        
+        <div style="display: flex; justify-content: center; align-items: center; height: 70vh; ">
+            <img src="{% static 'hospitalpics/hospital2.jpg' %}" alt="hospitalpics" />
+        </div>
+        </div>
+        <div class="zerodiv" style="background-color: rgba(183, 183, 183, 0.493); padding-bottom: 5px;">
+            <h2 style="text-align: center;"> About Us</h2>
+            <h3 style="text-align: center; background-color: black; color: white; margin-left: 150px; margin-right: 150px;">XYZ HOSPITAL</h3>
+            <p style="text-align: justify; padding-left: 150px; padding-right: 150px; font-size: 20px;">
+                At XYZ Hospital, we are committed to providing world-class healthcare services. With state-of-the-art medical technology and a dedicated team of healthcare professionals, we strive to offer the best in medical treatments, patient care, and medical research. Our goal is to ensure that every patient receives personalized care and the best treatment possible.
+            </p>
+        </div><br>
+
+        <div class="zerodiv1" style="background-color: rgba(183, 183, 183, 0.493); padding-bottom: 5px;">
+            <h2 style="text-align: center;"> Our Services</h2>
+            <div class="sf1" style="display: flex; gap: 5px;">
+                <div class="vision">
+                    <h3 style="text-align: center; padding-left: 50px;">VISION</h3>
+                    <p style="text-align: center; padding-right: 50px; padding-left: 100px;">
+                        To be the leading healthcare provider, offering exceptional care, innovative treatments, and a compassionate approach to every patient.
+                    </p>
+                </div>
+                <div class="mission">
+                    <h3 style="text-align: center; padding-left: 100px;">MISSION</h3>
+                    <p style="text-align: center; padding-right: 100px; padding-left: 200px;">
+                        Our mission is to provide comprehensive and compassionate healthcare services, using advanced technology and skilled professionals to meet the needs of every patient.
+                    </p>
+                </div>
+            </div>
+        </div><br>
+
+        <div class="seconddiv">
+            <h2 style="text-align: center;">Our Specialties</h2>
+            <div class="seconddivimg" style="display: flex; gap: 10px;">
+                <img src="{% static 'hospitalpics/cardio1.jpg' %}" style="width: 500px; border: 1px solid white; background-color: black;"/>
+                <img src="{% static 'hospitalpics/neuro2.jpg' %}" style="width: 500px; border: 1px solid white; background-color: black;"/>
+                <img src="{% static 'hospitalpics/ortho.jpg' %}" style="width: 500px; border: 1px solid white; background-color: black;"/>
+               
+               
+            </div>
+            <div class="name1" style="display: flex; color: black; gap: 80px;">
+                <h4 style="padding-left: 10%;">Cardiology</h4>
+                <h4 style="padding-left: 400px;">Neurology</h4>
+                <h4 style="padding-left: 400px;">Orthopedics</h4>
+
+                
+            </div>
+        </div><br>
+
+        <div class="thirddiv">
+            <h2 style="text-align: center;">New Arrivals</h2>
+            <div class="seconddivimg" style="display: flex; gap: 40px;">
+                <img src="{% static 'hospitalpics/equipment.jpg' %}" style="width: 260px; border: 1px solid black; background-color: white;"/>
+                <img src="{% static 'hospitalpics/medical.jpg' %}" style="width: 260px; border: 1px solid black; background-color: white;"/>
+                <img src="{% static 'hospitalpics/patient.jpg' %}" style="width: 260px; border: 1px solid black; background-color: white;"/>
+                <img src="{% static 'hospitalpics/instrument.jpg' %}" style="width: 260px; border: 1px solid black; background-color: white;"/>
+                
+            </div>
+            <div class="name1" style="display: flex; color: black; gap: 80px;">
+                <h4 style="padding-left: 50px;">Diagnostic Equipment</h4>
+                <h4 style="padding-left: 70px;">Medical Supplies</h4>
+                <h4 style="padding-left: 110px;">Patient Care Devices</h4>
+                <h4 style="padding-left: 55px;">Surgical Instruments</h4>
+                
+            </div>
+        </div><br>
+
+        <div class="fourthdiv">
+            <h2 style="text-align: center;">Featured Doctors</h2>
+            <div class="seconddivimg" style="display: flex; gap: 130px;">
+                <img src="{% static 'hospitalpics/doc1.jpg' %}" style="width: 243px; border: 1px solid black; background-color: white;"/>
+                <img src="{% static 'hospitalpics/doc2.jpg' %}" style="width: 243px; border: 1px solid black; background-color: white;"/>
+                <img src="{% static 'hospitalpics/doc3.jpg' %}" style="width: 243px; border: 1px solid black; background-color: white;"/>
+                <img src="{% static 'hospitalpics/doc4.jpg' %}" style="width: 243px; border: 1px solid black; background-color: white;"/>
+                
+            </div>
+            <div class="name1" style="display: flex; color: black; gap: 80px;">
+                <h4 style="padding-left: 50 px;">Dr. John Doe (Cardiologist)</h4>
+                <h4 style="padding-left: 100px;">Dr. Jane Smith (Neurologist)</h4>
+                <h4 style="padding-left: +100px;">Dr. Sarah Lee (Orthopedic Specialist)</h4>
+                <h4 style="padding-left: +100px;">Dr. Mark Brown (Pediatrician)</h4>
+                
+            </div>
+        </div><br>
+    </body>
+
+    <footer class="footermain" style="padding: 20px; gap: 100px; display: flex; background-color: black; color: white; font-family: 'Times New Roman', Times, serif;">
+        <div class="footer1" style="font-family: 'Times New Roman', Times, serif; padding-left: 30px;">
+            <h1 class="heads1" style="font-size: 70px; text-align: left; color: blue;">XYZ HOSPITAL</h1>
+            <h6 style="font-size: 20px;">🗺️ 123 Hospital Road,<br>coimbatore,Tamilnadu, 652187, India</h6> 
+            <h6 style="font-size: 20px;">📞 +91-1234567890</h6>
+            <h6 style="font-size: 20px;">✉️ support@xyzhospital.com</h6>      
+        </div>
+        <div class="footer2">
+            <h2 style="text-align: left; color: blue; line-height: 0.5; padding-top: 30px">Hospital</h2>
+            <h6 class="aboutus" style="font-size: 15px; line-height: 0.5">About Us</h6>
+            <h6 class="aboutus" style="font-size: 15px; line-height: 0.5">Doctors</h6>
+            <h6 class="aboutus" style="font-size: 15px; line-height: 0.5">Contact Us</h6>
+        </div>
+        <div class="footer3">
+            <h2 style="text-align: left; color: blue; line-height: 0.5; padding-top: 30px">Terms and Policies</h2>
+            <h6 class="aboutus" style="font-size: 15px; line-height: 0.5">Privacy Policy</h6>
+            <h6 class="aboutus" style="font-size: 15px; line-height: 0.5">Billing Policy</h6>
+            <h6 class="aboutus" style="font-size: 15px; line-height: 0.5">Patient Rights</h6>
+            <h6 class="aboutus" style="font-size: 15px; line-height: 0.5">Terms of Service</h6>
+        </div>
+        <div class="footer4">
+            <h2 style="text-align: left; color: blue; line-height: 0.5; padding-top: 30px">CEO</h2><br>
+            <img src="{% static 'hospitalpics/doc5.jpg' %}" style="width: 300px;"/>
+        </div>
+    </footer>
+    
+    
+</html>

@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    {% include "base.html" %}
+<head>
+    <meta charset="UTF-8">
+    <title>Add Doctor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to bottom right, #cceeff, #b0c4de);
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background-color: black;
+            color: #b0e0ff;
+            padding: 20px;
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .form-wrapper {
+            background-color:  #2c3e50;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 1000px;
+        }
+
+        form {
+            background-color: #c0c0c0;
+            padding: 20px 30px;
+            border-radius: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+input[type="email"],
+input[type="number"],
+select {
+    width: 250px; /* Set desired width */
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #888;
+}
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .submit-button {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: black;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #444;
+        }
+
+        .error-message {
+            color: red;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    {% if messages %} 
+    {% for message in messages %}  
+     {% if message.tags == 'error' %} 
+   <div style="color:black ;background-color: red;padding-bottom: 5px;padding-left: 5px;">
+  {{message}} 
+ 
+      </div>
+   {% endif %}
+    {% endfor %}
+   {% endif %}
+       {% if messages %}
+    {% for message in messages %}
+     {% if message.tags == 'success' %} 
+   <div style="color: black;background-color:rgb(41, 208, 41);padding-bottom: 5px;padding-left: 5px;">
+  {{message}}
+ 
+      </div>
+   {% endif %}
+    {% endfor %}
+   {% endif %}
+
+
+<div class="form-wrapper">
+<div class="form-container">
+    <h2>ADD DOCTOR</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+          <label>Doctor ID</label>
+          <input type="text" name="doctor_id" placeholder="Enter id Number" required>
+      </div>
+        <div class="form-grid">
+          <div class="form-group">
+              <label>Doctor Name</label>
+              <input type="text" name="doctor_name" placeholder="Enter Doctor Name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" name="doctor_phone" placeholder="Enter Phone Number" required>
+        </div>
+        <div class="form-group">
+          <label>Specialization</label>
+          <input type="text" name="specialization" placeholder="Enter Specialization">
+      </div>
+ 
+        
+      <div class="form-group">
+        <label>Experience </label>
+        <input type="text" name="experience" placeholder="Enter Years of Experience">
+    </div>
+       
+        <div class="form-group">
+          <label>consultation_fee </label>
+          <input type="text" name="consultation_fee" placeholder="Enter Years of Experience">
+      </div>
+        <button type="submit">Add Doctor</button>
+    </form>
+
+    {% if error %}
+        <div class="error-message">{{ error }}</div>
+    {% endif %}
+</div>
+
+</body>
+</html>
